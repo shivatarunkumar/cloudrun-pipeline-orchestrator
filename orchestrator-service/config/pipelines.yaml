@@ -1,0 +1,35 @@
+# ${LANDING_BUCKET} is replaced from the environment, so one file works in every project.
+pipelines:
+  - pipeline_id: customer_accounts
+    match:
+      bucket: ${LANDING_BUCKET}
+      pattern: "customer/*.csv"
+    file_format: CSV
+    max_attempts: 3
+    stages:
+      - name: raw
+        job: raw-job
+        target_table: pipeline_raw.customer_accounts
+      - name: staging
+        job: staging-job
+        target_table: pipeline_staging.customer_accounts
+      - name: curation
+        job: curation-job
+        target_table: pipeline_curation.customer_accounts
+
+  - pipeline_id: transactions
+    match:
+      bucket: ${LANDING_BUCKET}
+      pattern: "transactions/*.csv"
+    file_format: CSV
+    max_attempts: 3
+    stages:
+      - name: raw
+        job: raw-job
+        target_table: pipeline_raw.transactions
+      - name: staging
+        job: staging-job
+        target_table: pipeline_staging.transactions
+      - name: curation
+        job: curation-job
+        target_table: pipeline_curation.daily_account_summary

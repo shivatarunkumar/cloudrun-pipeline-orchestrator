@@ -1,0 +1,22 @@
+[
+  {"name": "event_id", "type": "STRING", "mode": "REQUIRED", "description": "UUID of this job. Status messages use it to find the row"},
+  {"name": "run_id", "type": "STRING", "mode": "REQUIRED", "description": "Identifies the file version. Shared by all jobs of one file"},
+  {"name": "pipeline_id", "type": "STRING", "mode": "REQUIRED"},
+  {"name": "stage", "type": "STRING", "mode": "REQUIRED", "description": "raw, staging or curation"},
+  {"name": "job_name", "type": "STRING", "mode": "REQUIRED", "description": "Cloud Run job"},
+  {"name": "source", "type": "STRING", "mode": "REQUIRED", "description": "What this job read: the file for raw, the previous table for staging and curation"},
+  {"name": "target", "type": "STRING", "mode": "REQUIRED", "description": "The table this job writes"},
+  {"name": "status", "type": "STRING", "mode": "REQUIRED", "description": "TRIGGERED, RUNNING, SUCCEEDED or FAILED"},
+  {"name": "attempt", "type": "INTEGER", "mode": "REQUIRED", "description": "Current attempt. Above 1 means the job was retried"},
+  {"name": "max_attempts", "type": "INTEGER", "mode": "REQUIRED", "description": "Attempts allowed before the run fails"},
+  {"name": "execution_id", "type": "STRING", "mode": "NULLABLE", "description": "Cloud Run execution of the current attempt"},
+  {"name": "error_message", "type": "STRING", "mode": "NULLABLE", "description": "Why the current attempt failed"},
+  {"name": "previous_error", "type": "STRING", "mode": "NULLABLE", "description": "Why the last failed attempt before this one failed. Kept after a retry succeeds"},
+  {"name": "triggered_at", "type": "TIMESTAMP", "mode": "REQUIRED", "description": "When the job was first triggered"},
+  {"name": "attempt_triggered_at", "type": "TIMESTAMP", "mode": "REQUIRED", "description": "When the current attempt was triggered. triggered_at is the first attempt"},
+  {"name": "started_at", "type": "TIMESTAMP", "mode": "NULLABLE", "description": "When the current attempt reported RUNNING"},
+  {"name": "completed_at", "type": "TIMESTAMP", "mode": "NULLABLE", "description": "When the current attempt succeeded or failed"},
+  {"name": "duration_seconds", "type": "INTEGER", "mode": "NULLABLE", "description": "How long the current attempt ran, from started_at to completed_at"},
+  {"name": "source_generation", "type": "STRING", "mode": "REQUIRED", "description": "GCS generation: the exact version of the source file"},
+  {"name": "updated_at", "type": "TIMESTAMP", "mode": "REQUIRED", "description": "When this row last changed"}
+]

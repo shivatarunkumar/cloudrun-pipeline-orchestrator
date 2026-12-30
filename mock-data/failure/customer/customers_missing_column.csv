@@ -1,0 +1,2 @@
+customer_id,first_name,last_name,date_of_birth,account_type,account_status,opened_date,country
+C101,Asha,Patel,1988-04-12,CURRENT,ACTIVE,2015-06-01,GB

@@ -1,0 +1,4 @@
+transaction_id,customer_id,transaction_ts,transaction_type,amount,currency,merchant
+T2001,C001,2026-12-01T09:15:00Z,CREDIT,2500.00,GBP,Payroll
+T2002,C001,2026-12-01T12:40:10Z,DEBIT,abc,GBP,Corner Cafe
+T2003,C002,2026-12-01T13:00:00Z,DEBIT,-5.00,GBP,Grocer

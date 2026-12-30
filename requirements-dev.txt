@@ -1,0 +1,2 @@
+-r orchestrator-service/requirements-dev.txt
+-r raw-job/requirements.txt

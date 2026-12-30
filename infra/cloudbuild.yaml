@@ -1,0 +1,16 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    entrypoint: bash
+    args:
+      - -ceu
+      - |
+        docker build -t "${_IMAGE_BASE}/orchestrator-service:${_TAG}" orchestrator-service
+        for name in raw-job staging-job curation-job; do
+          docker build -f "$$name/Dockerfile" -t "${_IMAGE_BASE}/$$name:${_TAG}" .
+        done
+        for name in orchestrator-service raw-job staging-job curation-job; do
+          docker push "${_IMAGE_BASE}/$$name:${_TAG}"
+        done
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 1200s
